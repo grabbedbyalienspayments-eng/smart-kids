@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-nunito { font-family: 'Nunito', sans-serif; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+* { scroll-behavior: smooth; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  33% { transform: translateY(-24px) rotate(4deg) scale(1.04); }
+  66% { transform: translateY(-12px) rotate(-2deg) scale(0.97); }
+}
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(-5deg); }
+}
+@keyframes float-fast {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+@keyframes drift-x {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  25% { transform: translateX(20px) translateY(-10px); }
+  75% { transform: translateX(-15px) translateY(8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes line-grow {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes border-dance {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  50% { border-radius: 50% 50% 30% 70% / 50% 70% 30% 50%; }
+  75% { border-radius: 70% 30% 50% 50% / 30% 50% 70% 50%; }
+}
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-float-medium { animation: float-medium 5s ease-in-out infinite; }
+.animate-float-fast { animation: float-fast 3.5s ease-in-out infinite; }
+.animate-drift-x { animation: drift-x 9s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-border-dance { animation: border-dance 8s ease-in-out infinite; }
+.animate-gradient-shift { animation: gradient-shift 6s ease infinite; background-size: 200% 200%; }
+
+.reveal-up { animation: fade-up 0.8s ease forwards; }
+.reveal-scale { animation: scale-in 0.7s ease forwards; }
+.reveal-right { animation: slide-right 0.8s ease forwards; }
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer-slide 2.5s ease-in-out infinite;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, #F07339, #F7C948);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glow-orange {
+  filter: drop-shadow(0 0 20px rgba(240, 115, 57, 0.4));
+}
+
+.organic-border {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+/* ── Body overflow protection ── */
+body { overflow-x: hidden; }
+
+/* ── Global section spacing rhythm ── */
+section { position: relative; }
+
+/* ── Fixed header scroll offset — prevents sections hiding behind navbar ── */
+section[id] { scroll-margin-top: 80px; }
+
+/* ── Improved body line-height for readability ── */
+body { line-height: 1.6; }
+p { line-height: 1.75; }
+
+/* ── Mobile typography scale ── */
+@media (max-width: 640px) {
+  /* Prevent iOS Safari zoom on input focus — must be 16px */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Reduced motion accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .shimmer-btn::after { animation: none !important; }
+}
+
+/* ── Mobile tap target minimum ── */
+@media (max-width: 640px) {
+  button, a { min-height: 44px; }
+  .shimmer-btn::after { animation: none; }
+}
+
+/* ── Hide scrollbar for horizontal scroll ── */
+.overflow-x-auto::-webkit-scrollbar { display: none; }
+.overflow-x-auto { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Mobile image optimization ── */
+img { content-visibility: auto; max-width: 100%; }
+
+/* ── Prevent layout shift: image containers don't stretch unexpectedly ── */
+img[loading="lazy"] { background: #f5f0e8; }
+
+/* ══════════════════════════════════════════
+   NEW ANIMATIONS — ContinuitateEducationala + BeneficiiSection
+   ══════════════════════════════════════════ */
+
+/* Particle traveling along the timeline segment */
+@keyframes travel-seg {
+  0%   { left: -8px; opacity: 0; }
+  5%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { left: calc(100% + 0px); opacity: 0; }
+}
+
+/* Expanding ring from a dot */
+@keyframes ring-pulse {
+  0%   { transform: scale(1); opacity: 0.4; }
+  70%  { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Testimonial slide fade-in */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
